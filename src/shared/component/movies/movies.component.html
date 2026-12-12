@@ -1,0 +1,94 @@
+<div class="container-fluid mt-4">
+  <!-- Search Section -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control form-control-lg"
+        placeholder="Search Movies..."
+        [formControl]="searchBar"
+      />
+    </div>
+  </div>
+
+  <!-- Movie Heading -->
+  <h2 class="text-center mb-4 font-weight-bold">Movie Collection</h2>
+
+  <!-- Total Results -->
+  <div class="row mb-3" *ngIf="movieResponse">
+    <div class="col-12 text-center">
+      <p class="text-muted">
+        Total Movies: {{ movieResponse.total_results }} | Current Page:
+        {{ movieResponse.page }} | Total Pages: {{ movieResponse.total_pages }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Movie Cards -->
+  <div class="row">
+    <div
+      class="col-lg-3 col-md-4 col-sm-6 mb-4"
+      *ngFor="let movie of moviesArr"
+    >
+      <div class="card h-100 shadow-sm">
+        <!-- Poster -->
+        <img
+          class="card-img-top"
+          [src]="
+            movie.poster_path
+              ? 'https://image.tmdb.org/t/p/w500' + movie.poster_path
+              : 'https://placehold.co/500x750?text=No+Poster'
+          "
+          [alt]="movie.title"
+          style="height: 350px; object-fit: cover"
+        />
+
+        <!-- Movie Details -->
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title font-weight-bold">
+            {{ movie.title }}
+          </h5>
+
+          <p class="text-muted mb-2">
+            Release Date: {{ movie.release_date || "N/A" }}
+          </p>
+
+          <!-- Rating -->
+          <div class="mb-2">
+            <span class="badge badge-warning p-2">
+              ⭐ {{ movie.vote_average }} / 10
+            </span>
+
+            <span class="badge badge-info p-2 ml-2">
+              {{ movie.original_language | uppercase }}
+            </span>
+          </div>
+
+          <!-- Description -->
+          <p class="card-text">
+            {{ movie.overview | slice: 0 : 120 }}
+            {{ movie.overview.length > 120 ? "..." : "" }}
+          </p>
+
+          <!-- Popularity -->
+          <p class="text-muted small">Popularity: {{ movie.popularity }}</p>
+
+          <!-- Button -->
+          <div class="mt-auto">
+            <button
+              class="btn btn-primary btn-block"
+              (click)="viewMovieDetails(movie)"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Movies Found -->
+  <div class="text-center mt-4" *ngIf="moviesArr.length === 0">
+    <h5 class="text-muted">No Movies Found!</h5>
+  </div>
+</div>
